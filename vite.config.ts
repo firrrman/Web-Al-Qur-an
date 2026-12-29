@@ -10,7 +10,6 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "apple-touch-icon.png", "masked-icon.svg"],
       manifest: {
         name: "Al-Qur'an Digital",
         short_name: "Al-Qur'an",
@@ -21,7 +20,7 @@ export default defineConfig({
         icons: [
           {
             src: "/icons/pwa-192x192.png",
-            sizes: "128x128",
+            sizes: "192x192",
             type: "image/png",
           },
           {
@@ -31,7 +30,7 @@ export default defineConfig({
           },
           {
             src: "/icons/pwa-maskable-192x192.png",
-            sizes: "128x128",
+            sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },

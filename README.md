@@ -1,54 +1,42 @@
-# React + TypeScript + Vite
+# Al-Qur'an Digital
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi web Al-Qur'an digital yang menampilkan 114 surah beserta terjemahan dan audio.
 
-Currently, two official plugins are available:
+## Fitur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Daftar 114 surah dengan pencarian nama (fuzzy search) dan nomor surah.
+- Detail surah: informasi surah, audio murattal, daftar ayat, dan pencarian ayat.
+- Navigasi ke surah sebelumnya dan selanjutnya.
+- Dapat dipasang sebagai PWA.
 
-## Expanding the ESLint configuration
+## Menjalankan
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Perintah lain:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+pnpm build    # build produksi
+pnpm preview  # pratinjau hasil build
+pnpm lint     # cek ESLint
 ```
+
+## Struktur
+
+```text
+src/
+  api/         # akses API equran.id
+  components/  # komponen UI
+  lib/         # helper fuzzy search
+  pages/       # halaman Home dan DetailSurah
+  types/       # tipe data TypeScript
+  App.tsx      # routing
+  main.tsx     # entry point
+```
+
+## Sumber Data
+
+Data surah dan ayat berasal dari [equran.id](https://equran.id).

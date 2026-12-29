@@ -1,15 +1,13 @@
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
-import DetailSurah from "../src/pages/DetailSurah";
+import DetailSurah from "./pages/DetailSurah";
 
 const App = () => {
   return (
-    <div>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/surah/:nomor" element={<DetailSurah />} />
-      </Routes>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/surah/:nomor" element={<DetailSurah />} />
+    </Routes>
   );
 };
 
